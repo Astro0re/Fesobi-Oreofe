@@ -1,56 +1,59 @@
-// Certification Display Function
-function cert_display_IBM(){
-    document.getElementById('Cer_dis').innerHTML = `
-        <h4>Courses/Certifications</h4>
-        <h5>Certification In Data Fundamentals from IBM SkillsBuild</h5>
-        <h5>Certification In Big Data Fundamentals from IBM SkillsBuild</h5> 
-        <h5>Certification In Artificail Intelligence Fundamentals from IBM SkillsBuild</h5>
-        
-        
-        `;
+const certificationGroups = {
+    IBM: [
+        "Data Fundamentals",
+        "Big Data Fundamentals",
+        "Artificial Intelligence Fundamentals"
+    ],
+    Kaggle: [
+        "Introduction to Programming",
+        "Python",
+        "SQL"
+    ],
+    ALX: ["AI Career Essentials"],
+    Santander: ["High-Performance Leadership"],
+    AWS: ["Data Engineering"]
+};
+
+function displayCertifications(provider, courses) {
+    document.querySelectorAll(".certification-list button").forEach((button) => {
+        button.classList.remove("active");
+    });
+
+    const providerNames = {
+        IBM: "IBM SkillsBuild",
+        Kaggle: "Kaggle Learn",
+        ALX: "ALX",
+        Santander: "Santander",
+        AWS: "AWS Skills Build"
+    };
+
+    const activeButton = [...document.querySelectorAll(".certification-list button")]
+        .find((button) => button.getAttribute("aria-label").includes(provider));
+
+    if (activeButton) activeButton.classList.add("active");
+
+    document.getElementById("Cer_dis").innerHTML = `
+        <h3>${providerNames[provider]}</h3>
+        ${courses.map((course) => `<p>${course}</p>`).join("")}
+    `;
 }
 
-function cert_display_KAGG(){
-    document.getElementById('Cer_dis').innerHTML = `
-            <h4>Courses/Certifications</h4>
-            <h5>Certification in Introduction to Programming from Kaggle Learn</h5>
-            <h5>Certification in Python from Kaggle Learn</h5>
-            <h5>Certification in SQL from Kaggle Learn</h5>
-                       
-            `;
-}
-function cert_display_ALX(){
-    document.getElementById('Cer_dis').innerHTML = `
-            <h4>Courses/Certifications</h4>
-			<h5>Certification in Ai Career Essentials from ALX</h5>
-            
-            
-            `;
-}
-function cert_display_SAN(){
-    document.getElementById('Cer_dis').innerHTML = `
-            <h4>Courses/Certifications</h4>
-			<h5>Certification in High-Performance Leadership from Santander</h5>
-            
-            `;
-}
-function cert_display_AWS(){
-    document.getElementById('Cer_dis').innerHTML = `
-                <h4>Courses/Certifications</h4>
-                <h5>Certification in Data Engineering from AWS Skills Build </h5>
-                
-                `;
-}
-function cert_display_OCI(){
-    document.getElementById('Cer_dis').innerHTML = `
-                <h4>Courses/Certifications</h4>
-                <h5>Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate</h5>
-                
-                `;
+function cert_display_IBM() {
+    displayCertifications("IBM", certificationGroups.IBM);
 }
 
+function cert_display_KAGG() {
+    displayCertifications("Kaggle", certificationGroups.Kaggle);
+}
 
-// Hover on projects to display link for each project aspect
-document.getElementById("Proj");{
-    onmouseover.document.innerHTML`<select></select>`
+function cert_display_ALX() {
+    displayCertifications("ALX", certificationGroups.ALX);
+}
+
+function cert_display_SAN() {
+    displayCertifications("Santander", certificationGroups.Santander);
+}
+
+function cert_display_AWS() {
+    displayCertifications("AWS", certificationGroups.AWS);
 }
